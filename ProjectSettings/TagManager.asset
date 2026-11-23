@@ -16,7 +16,7 @@ TagManager:
   - Background
   - Player
   - Ladders
-  - Enemies
+  - Enemy
   - 
   - 
   - 
@@ -51,8 +51,8 @@ TagManager:
   - name: Ground
     uniqueID: 4171849441
     locked: 0
-  - name: Enemies
-    uniqueID: 2963520365
+  - name: Enemy
+    uniqueID: 450208069
     locked: 0
   - name: Player
     uniqueID: 1268093157
