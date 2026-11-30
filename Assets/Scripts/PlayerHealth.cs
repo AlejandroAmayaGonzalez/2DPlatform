@@ -1,10 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class PlayerHealth : MonoBehaviour
-{
-    [Header("Health Settings")]
-    [SerializeField] private int maxHealth = 3;    
+public class PlayerHealth : MonoBehaviour{ 
     
     [Header("Blink Settings")]
     [SerializeField] private float blinkDuration = 0.2f;
@@ -12,32 +9,31 @@ public class PlayerHealth : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
 
-
+    private Rigidbody2D rb;
     private bool isVulnerable = true; 
-    private int currentHealth;
 
-    void Start()
-    {
-        currentHealth = maxHealth;
+    void Start(){
+        rb = GetComponent<Rigidbody2D>();
         spriteRenderer = transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>();
+
+        GameManager.Instance.RefreshUI();
+    }
+
+    void Update(){
+        if (rb.IsTouchingLayers(LayerMask.GetMask("Obstacles"))){ TakeDamage(); }
     }
 
     /// <summary>
     /// Reduces the player's health by 1 and triggers the blinking effect if the player is vulnerable. 
     /// If health reaches 0, the player dies. 
     /// </summary>
-    public void TakeDamage()
-    {
-        if (isVulnerable)
-        {
-            currentHealth --;
-            if (currentHealth <= 0)
-            {
+    public void TakeDamage(){
+        if (isVulnerable){
+            GameManager.Instance.PlayerLives--;
+            if (GameManager.Instance.PlayerLives <= 0){
                 //TODO: Implement die logic 
                 Debug.Log("Player has died");              
-            }
-            else
-            {
+            }else{
                 StartCoroutine(Blink(4));
             }
         }
@@ -49,12 +45,10 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     /// <param name="numberOfBlinks"></param>
     /// <returns></returns>
-    private IEnumerator Blink(int numberOfBlinks)
-    {
+    private IEnumerator Blink(int numberOfBlinks){
         isVulnerable = false; // Make the player invulnerable during blinking
 
-        do
-        {
+        do{
             spriteRenderer.color = blinkColor; // Change to blink color
             yield return new WaitForSeconds(blinkDuration);
             spriteRenderer.color = Color.white; // Change back to original color
@@ -65,14 +59,7 @@ public class PlayerHealth : MonoBehaviour
         isVulnerable = true; // Make the player vulnerable again after blinking
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            TakeDamage();
-        }
+    void OnCollisionEnter2D(Collision2D collision){
+        if (collision.gameObject.CompareTag("Enemy")){ TakeDamage(); }
     }
-
-    
-
 }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4637e83383aeeb943ad195bcce195315
+guid: 7ea437e70ae111846b4589cf49b2ca99
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -132,19 +132,6 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -528,7 +515,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8138d6b14f32ddf46ac134726bbfce13
+    spriteID: ebb39b3c639062947bebb3a4d79c5241
     internalID: 0
     vertices: []
     indices: 

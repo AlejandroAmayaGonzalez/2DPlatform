@@ -1,17 +1,23 @@
 using UnityEngine;
 
-public class PlayerAnimationEvents : MonoBehaviour {
-
+public class PlayerAnimationEvents : MonoBehaviour
+{
     PlayerCombat combat;
 
-    void Awake(){
+    void Awake()
+    {
         combat = GetComponentInParent<PlayerCombat>();
     }
 
     // This method is called from the animation event in the "Shoot" animation clip
-    public void ShootArrow(){ combat.ShootArrow(); }
+    public void ShootArrow()
+    {
+        combat.ShootArrow();
+    }
 
-    public void SwordAttack(){ 
+    public void SwordAttack()
+    {
         combat.SwordAttack();
     }
+
 }

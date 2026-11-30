@@ -17,10 +17,10 @@ TagManager:
   - Player
   - Ladders
   - Enemy
-  - 
-  - 
-  - 
-  - 
+  - Obstacles
+  - Bounce
+  - Exit
+  - Coin
   - 
   - 
   - 
@@ -51,8 +51,20 @@ TagManager:
   - name: Ground
     uniqueID: 4171849441
     locked: 0
+  - name: Obstacles
+    uniqueID: 3033350231
+    locked: 0
+  - name: Bounce
+    uniqueID: 1459876455
+    locked: 0
   - name: Enemy
     uniqueID: 450208069
+    locked: 0
+  - name: Exit
+    uniqueID: 1462458753
+    locked: 0
+  - name: Coin
+    uniqueID: 2842328527
     locked: 0
   - name: Player
     uniqueID: 1268093157
